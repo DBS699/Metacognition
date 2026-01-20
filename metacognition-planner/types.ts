@@ -1,4 +1,4 @@
-export type ViewState = 'weekly' | 'yesterday' | 'daily' | 'review' | 'inbox';
+export type ViewState = 'weekly' | 'yesterday' | 'daily' | 'review' | 'inbox' | 'settings';
 
 export interface Goal {
   id: string;
@@ -6,6 +6,8 @@ export interface Goal {
   completed: boolean;
   assignedToDay: boolean; // If true, it's moved to the daily focused list
   estimatedTime?: number; // Estimated hours to complete
+  implementationIntention?: string; // "When X happens, I will Y"
+  isProcessGoal?: boolean;
 }
 
 export interface Area {
@@ -41,6 +43,24 @@ export interface WeekState {
     general: string;
     remarkable: string;
     learned: string;
+  };
+  apiKey?: string;
+  replicateApiKey?: string;
+  activeSession?: {
+    goalId: string;
+    startTime: number;
+  };
+  gamification: GamificationState;
+}
+
+export interface GamificationState {
+  moodScore: number; // 0 to 100
+  streakDays: number;
+  lastInteraction: number;
+  avatar?: {
+    originalUrl: string;
+    agedUrl: string;
+    isGenerating: boolean;
   };
 }
 

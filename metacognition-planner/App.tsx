@@ -6,6 +6,7 @@ import { DailyView } from './components/DailyView';
 import { ReviewView } from './components/ReviewView';
 import { InboxView } from './components/InboxView';
 import { YesterdayReviewView } from './components/YesterdayReviewView';
+import { SettingsView } from './components/SettingsView';
 
 const App: React.FC = () => {
   const {
@@ -22,12 +23,19 @@ const App: React.FC = () => {
     updateDailyTimeline,
     updateDailyTimelineBulk,
     updateDailyPlan,
+
+    resetDailyTimeline,
     toggleDailyGoal,
-    logTime
+    logTime,
+    setApiKeys,
+    startTimer,
+    stopTimer,
+    updateAvatar,
+    setAvatarGenerating
   } = usePlanner();
 
   const getTodayKey = () => new Date().toISOString().split('T')[0];
-  
+
   const getYesterdayKey = () => {
     const d = new Date();
     d.setDate(d.getDate() - 1);
@@ -50,6 +58,7 @@ const App: React.FC = () => {
             onAddGoal={addGoalToArea}
             onDeleteGoal={deleteGoal}
             onToggleGoal={toggleGoal}
+            apiKey={data.apiKey}
           />
         );
       case 'yesterday':
@@ -73,6 +82,12 @@ const App: React.FC = () => {
             onUpdateTimelineBulk={updateDailyTimelineBulk}
             onToggleFocusGoal={toggleDailyGoal}
             onLogTime={logTime}
+            onResetTimeline={resetDailyTimeline}
+
+            // Timer Props
+            activeSession={data.activeSession}
+            onStartTimer={startTimer}
+            onStopTimer={stopTimer}
           />
         );
       case 'review':
@@ -92,13 +107,28 @@ const App: React.FC = () => {
             onDeleteNote={deleteNote}
           />
         );
+      case 'settings':
+        return (
+          <SettingsView
+            apiKey={data.apiKey || ''}
+            replicateApiKey={data.replicateApiKey || ''}
+            onSaveKeys={setApiKeys}
+          />
+        );
       default:
         return <div>View not found</div>;
     }
   };
 
   return (
-    <Layout currentView={currentView} onNavigate={setCurrentView}>
+    <Layout
+      currentView={currentView}
+      onNavigate={setCurrentView}
+      gamification={data.gamification}
+      onUpdateAvatar={updateAvatar}
+      onSetAvatarGenerating={setAvatarGenerating}
+      apiKey={data.apiKey}
+    >
       {renderContent()}
     </Layout>
   );
